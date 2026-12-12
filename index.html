@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café-Bar Gran Plaza</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cálida y hospitalaria, como una propuesta que se lleva a la mesa de la dueña del hotel.
+   IDEA: la carta de un café de pueblo: secciones como platos, cifras como precios.
+   PICTURE: los renders del salón con vista a la iglesia, y una maqueta 3D navegable.
+   COLOUR/TYPE: espresso profundo, latón y salvia sobre blanco cálido; Fraunces para títulos, Manrope para texto.
+   LAYOUT: portada a sangre, bandas de ancho completo, contenido hasta 1240px, todo apila bajo 600px. */
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f3,#16110d);--ink:light-dark(#2a1d16,#f1e9de);--soft:light-dark(#6d5a4b,#bfae9c);--card:light-dark(#ffffff,#221a14);--line:light-dark(#e7ddd0,#3a2e25);--esp:#2a1d16;--brass:#c49a4a;--sage:#8a977a;--sage2:light-dark(#eef1e8,#232a1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(30px,4.2vw,46px)}h3{font-size:22px}
+p{margin:0 0 1em;max-width:68ch}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;color:var(--soft)}
+.note{font-size:13.5px;color:var(--soft)}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;min-height:min(92vh,860px);display:flex;align-items:flex-end;color:#fff;background:var(--esp)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,13,9,.15) 30%,rgba(20,13,9,.86))}
+.hero .wrap{position:relative;z-index:1;width:100%;padding:0 max(5vw,16px) clamp(28px,5vw,64px)}
+.hero h1{font-size:clamp(44px,7vw,88px);margin-bottom:.2em}
+.hero .sub{font-size:clamp(17px,2vw,21px);max-width:44ch;color:#f3e7d6}
+.hero .by{margin-top:22px;font-size:14.5px;color:#e0cdb4}
+.hero .by b{color:#fff}
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;padding:8px 12px;border-radius:99px}
+.nav a:hover{background:var(--sage2)}
+p.render-note{background:var(--sage2);font-size:14px;padding:12px max(5vw,16px);text-align:center;color:var(--soft);max-width:none;margin:0}
+@media(min-width:900px){html{scroll-padding-top:60px}}
+</style>
+<header class="hero" id="inicio">
+  <img src="img/op2_ventanas.jpg" alt="Render del Café-Bar Gran Plaza con vista a la iglesia y a la plaza de Guadalupe">
+  <div class="wrap">
+    <h1>Café-Bar Gran Plaza</h1>
+    <p class="sub">Un café de día y un bar suave de noche en el segundo piso del hotel, con la mejor vista de la plaza de Guadalupe.</p>
+    <p class="by">Propuesta comercial para la administración del <b>Hotel Gran Plaza</b> · Presentada por <b>Danilo Vargas Rocha</b>, DVR Services S.A.S. · Diciembre de 2026</p>
+  </div>
+</header>
+<p class="render-note">Las imágenes son modelos renderizados de referencia, hechos sobre las medidas reales del espacio. En la realidad el mobiliario, los acabados y la decoración pueden mejorarse según los productos que se encuentren en el mercado.</p>
+<nav class="nav" aria-label="Secciones"><div class="scroll">
+  <a href="#espacio">El espacio</a><a href="#concepto">Concepto</a><a href="#hotel">Qué gana el hotel</a><a href="#opciones">Opciones de diseño</a><a href="#maqueta">Maqueta 3D</a><a href="#menu">Horario y menú</a><a href="#modelos">Modelos de negocio</a><a href="#pasos">Próximos pasos</a>
+</div></nav>
+
+<style>
+.space{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);align-items:center}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.facts b{display:block;font-family:Fraunces,serif;font-size:28px;line-height:1.1}
+.facts span{font-size:14px;color:var(--soft)}
+.ba{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#222}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .after{clip-path:inset(0 0 0 var(--cut,50%))}
+.ba .bar{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:3px;background:#fff;transform:translateX(-1px);pointer-events:none}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba .tag{position:absolute;top:12px;padding:4px 10px;border-radius:99px;background:rgba(20,13,9,.7);color:#fff;font-size:13px}
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.thumbs img{border-radius:10px;aspect-ratio:4/3;object-fit:cover}
+@media(max-width:800px){.space{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="espacio"><div class="wrap space">
+  <div>
+    <h2>Un salón vacío con la vista que ningún café del pueblo tiene</h2>
+    <p class="lead">Hoy es un salón de 37 m² junto a la recepción. Sus dos ventanas miran a la iglesia, a la plaza y a las montañas.</p>
+    <div class="facts">
+      <div><b>~37 m²</b><span>salón de 31 m² y cocina de 6 m²</span></div>
+      <div><b>2 ventanas</b><span>hacia la iglesia y hacia la plaza</span></div>
+      <div><b>2,50 m</b><span>de altura libre</span></div>
+      <div><b>21 a 26</b><span>puestos según la opción</span></div>
+    </div>
+  </div>
+  <div>
+    <div class="ba" id="ba" style="--cut:50%">
+      <img src="img/hoy_ventanas.jpg" alt="El salón hoy, vacío">
+      <img class="after" src="img/op2_ventanas.jpg" alt="El mismo salón como café-bar (render)">
+      <span class="tag" style="left:12px">Hoy</span><span class="tag" style="right:12px">Propuesta (render)</span>
+      <div class="bar"></div>
+      <input type="range" min="0" max="100" value="50" aria-label="Comparar antes y después">
+    </div>
+    <p class="note" style="margin-top:8px">Desliza para comparar el salón actual con la propuesta.</p>
+    <div class="thumbs">
+      <img src="img/hoy_salon.jpg" alt="Salón actual hacia la ventana de la plaza">
+      <img src="img/hoy_cocina.jpg" alt="Espacio para la cocina junto a la recepción">
+      <img src="img/hoy_plaza.jpg" alt="Vista de la plaza desde la ventana">
+    </div>
+  </div>
+</div></section>
+
+<style>
+#concepto{background:var(--esp);color:#f1e9de}
+#concepto .lead{color:#cdb9a2}
+.times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:28px}
+.times article{border-top:2px solid var(--brass);padding-top:16px}
+.times .h{font-family:Fraunces,serif;font-size:clamp(28px,3vw,36px);color:var(--brass);white-space:nowrap}
+.times h3{margin:.2em 0 .4em}
+.times p{color:#d8c8b4;margin:0}
+@media(max-width:760px){.times{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="concepto"><div class="wrap">
+  <h2>Elegante para pueblo, no lujo de ciudad</h2>
+  <p class="lead">Un lugar donde un ingeniero, un contratista, un turista y una familia del pueblo se sientan cómodos por igual.</p>
+  <div class="times">
+    <article><div class="h">6:30 a.m.</div><h3>Café de día</h3><p>Desayunos para huéspedes y visitantes, café, reuniones y trabajo tranquilo.</p></article>
+    <article><div class="h">10:30 a.m.</div><h3>Tarde de encuentro</h3><p>Café de especialidad, tortas, jugos y un punto de encuentro frente a la plaza.</p></article>
+    <article><div class="h">6:00 p.m.</div><h3>Bar suave de noche</h3><p>Cerveza, micheladas, cócteles y picadas con música a volumen moderado. No es discoteca.</p></article>
+  </div>
+</div></section>
+
+<style>
+.gains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.gains div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.gains h3{font-size:19px;margin-bottom:.3em}.gains p{margin:0;color:var(--soft);font-size:15.5px}
+@media(max-width:860px){.gains{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.gains{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="hotel"><div class="wrap">
+  <h2>Qué gana el hotel, sin invertir un peso</h2>
+  <div class="gains">
+    <div><h3>Un ingreso mensual nuevo</h3><p>Un pago mensual por un salón que hoy no produce, según el modelo que se acuerde.</p></div>
+    <div><h3>Mejor experiencia del huésped</h3><p>Desayuno, café y bar dentro del mismo hotel, sin salir a buscar.</p></div>
+    <div><h3>Mejor calificación</h3><p>Un café-bar bonito sube la percepción del hotel en Booking, Google y redes.</p></div>
+    <div><h3>Más motivos para elegirlo</h3><p>Un buen desayuno y un buen café hacen preferir este hotel entre semana.</p></div>
+    <div><h3>Cero carga operativa</h3><p>El proponente responde por personal, insumos, aseo del salón y atención.</p></div>
+    <div><h3>Publicidad compartida</h3><p>El café-bar promociona al hotel y el hotel al café-bar.</p></div>
+  </div>
+</div></section>
+
+<style>
+#opciones{background:var(--sage2)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:10px 18px;min-height:44px;font-weight:500}
+.tabs button[aria-selected=true]{background:var(--esp);color:#fff;border-color:var(--esp)}
+:root[data-theme=dark] .tabs button[aria-selected=true]{background:var(--brass);color:#16110d}
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:16px}
+.gal figure{flex:0 0 100%;margin:0;scroll-snap-align:start;position:relative}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px}
+.gal figcaption{position:absolute;left:12px;bottom:12px;background:rgba(20,13,9,.72);color:#fff;font-size:13.5px;padding:4px 10px;border-radius:99px}
+.galnav{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+.galnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px}
+.opt{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.badge{display:inline-block;background:var(--brass);color:#1d140e;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;margin-bottom:10px}
+.sw{display:flex;gap:8px;margin:12px 0 16px}.sw i{width:34px;height:34px;border-radius:50%;border:1px solid var(--line)}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:15.5px;margin:0}
+.kv dt{color:var(--soft)}.kv dd{margin:0}
+.big{font-family:Fraunces,serif;font-size:30px;white-space:nowrap}
+@media(max-width:860px){.opt{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="opciones"><div class="wrap">
+  <h2>Tres opciones de diseño sobre el mismo espacio</h2>
+  <p class="lead">Las tres ponen la barra junto a la cocina y combinan mesas con zonas de descanso de sofás, sillones y puffs, para que se sienta como café y no como comedor.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="opt">
+    <div><div class="gal" id="gal"></div><div class="galnav"><button id="prev" aria-label="Imagen anterior">‹</button><button id="next" aria-label="Imagen siguiente">›</button></div></div>
+    <div id="optinfo"></div>
+  </div>
+  <p class="note" style="margin-top:18px">Renders de referencia con medidas reales. Muebles, lámparas, telas y acabados se eligen al final entre los productos disponibles en el mercado, y pueden mejorar lo que muestran las imágenes. </p>
+</div></section>
+
+<style>
+.m3{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:20px;align-items:start}
+.stage{position:relative;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:linear-gradient(#e9e3da,#d8cfc2);touch-action:none}
+:root[data-theme=dark] .stage{background:linear-gradient(#2a221c,#1a1410)}
+.stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+.stage .load{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft);font-size:15px}
+.ctl h3{font-size:17px;margin:0 0 8px}
+.ctl .tabs{margin:0 0 18px}
+.legend{font-size:14px;color:var(--soft)}
+@media(max-width:860px){.m3{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="maqueta"><div class="wrap">
+  <h2>Recorre la distribución en 3D</h2>
+  <p class="lead">Gira la maqueta con el dedo o el mouse, acerca con la rueda o pellizcando, y cambia de opción o de hora del día.</p>
+  <div class="m3">
+    <div class="stage" id="stage"><div class="load" id="load">Cargando la maqueta…</div></div>
+    <div class="ctl">
+      <h3>Opción</h3><div class="tabs" id="m3opt"></div>
+      <h3>Hora</h3><div class="tabs" id="m3time"></div>
+      <p class="legend">Azul: ventanas hacia la iglesia y la plaza. La recepción y la escalera quedan por fuera, al frente del salón.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+#menu{background:var(--esp);color:#f1e9de}
+.sched{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid #4a3a2e}
+.row .t{font-family:Fraunces,serif;font-size:22px;color:var(--brass);white-space:nowrap}
+.row b{display:block}.row span{color:#cdb9a2;font-size:15px}
+.carta{columns:2;column-gap:28px;font-size:15.5px}
+.carta h3{color:var(--brass);font-size:19px;margin:0 0 6px;break-after:avoid}
+.carta ul{list-style:none;padding:0;margin:0 0 18px;color:#e8dccb;break-inside:avoid}
+@media(max-width:760px){.sched{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:110px minmax(0,1fr)}}
+</style>
+<section class="band" id="menu"><div class="wrap">
+  <h2>Abierto todos los días, con un menú corto y bien hecho</h2>
+  <div class="sched">
+    <div>
+      <div class="row"><div class="t">6:30–10:30</div><div><b>Desayunos</b><span>Calentado, huevos, café, jugo, pan y fruta</span></div></div>
+      <div class="row"><div class="t">10:30–6:00</div><div><b>Café de día</b><span>Tinto, café con leche, capuchino, café frío y tortas</span></div></div>
+      <div class="row"><div class="t">6:00–11:00</div><div><b>Bar de noche</b><span>Cerveza, michelada, mojito, margarita y picadas</span></div></div>
+      <div class="row"><div class="t">Vie y sáb</div><div><b>Hasta las 12:00 a.m.</b><span>Horario extendido con música suave</span></div></div>
+    </div>
+    <div>
+      <p style="color:#cdb9a2">Menú corto y controlado: menos desperdicio, mejor calidad y precios justos.</p>
+      <div class="carta">
+        <h3>4 cafés</h3><ul><li>Tinto</li><li>Café con leche</li><li>Capuchino</li><li>Café frío</li></ul>
+        <h3>4 bebidas frías</h3><ul><li>Jugos naturales</li><li>Limonada</li><li>Té frío</li><li>Gaseosas</li></ul>
+        <h3>4 platos</h3><ul><li>Calentado</li><li>Huevos al gusto</li><li>Tortas y postres</li><li>Picadas</li></ul>
+        <h3>3 cócteles</h3><ul><li>Michelada</li><li>Mojito</li><li>Margarita</li></ul>
+      </div>
+      <p class="note" style="color:#bba68f">Bebidas frías y platos de ejemplo; el menú final lo define el proponente.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.models{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0 36px}
+.models article{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column}
+.models article.rec{border:2px solid var(--brass)}
+.models .k{font-size:13.5px;color:var(--soft);font-weight:700}
+.models h3{margin:.2em 0 .4em}
+.models ul{padding-left:18px;margin:0;color:var(--soft);font-size:15px}
+.sim{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,3vw,40px)}
+.sim label{display:block;font-weight:500;margin:0 0 6px}
+.sim .val{font-family:Fraunces,serif;font-size:clamp(30px,4vw,42px);line-height:1;margin-bottom:6px;white-space:nowrap}
+.sim input[type=range]{width:100%;height:44px;accent-color:var(--brass)}
+.sim input[type=number]{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.fld{margin-bottom:18px}
+.bars .b{margin-bottom:18px}
+.bars .top{display:flex;justify-content:space-between;gap:10px;font-size:15px;margin-bottom:6px}
+.bars .top b{font-family:Fraunces,serif;font-size:22px;white-space:nowrap}
+.bars .tr{height:18px;background:var(--sage2);border-radius:99px;overflow:hidden}
+.bars .fill{height:100%;border-radius:99px;background:var(--sage);transition:width .25s}
+.bars .b.best .fill{background:var(--brass)}
+.bars small{color:var(--soft);font-size:13.5px}
+@media(max-width:860px){.models{grid-template-columns:minmax(0,1fr)}.sim{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="modelos"><div class="wrap">
+  <h2>Tres formas de acordarlo, para que ambas partes ganen</h2>
+  <p class="lead">Lo que cambia entre los modelos es quién asume el riesgo de un mes flojo. Los valores de cada uno se definen de común acuerdo en la reunión.</p>
+  <div class="models">
+    <article><span class="k">Modelo A</span><h3>Concesión por porcentaje</h3><ul><li>Un porcentaje de las ventas mensuales, a convenir</li><li>Sin canon fijo durante el primer año</li><li>El ingreso del hotel crece con las ventas</li><li>Revisión de común acuerdo al cumplir el año</li></ul></article>
+    <article><span class="k">Modelo B</span><h3>Arriendo fijo mensual</h3><ul><li>Un canon fijo mensual, a convenir</li><li>Servicios públicos a cargo del café, con contador propio</li><li>Un mes de gracia durante la adecuación</li><li>Ingreso predecible para el hotel, con ajuste anual</li></ul></article>
+    <article class="rec"><span class="k">Modelo C · recomendado</span><h3>Base fija + porcentaje</h3><ul><li>Una base fija mensual más un porcentaje menor de las ventas, a convenir</li><li>Arranque gradual en los primeros meses</li><li>Servicios públicos a cargo del café, con contador propio</li><li>Ingreso mínimo garantizado que crece con las ventas</li></ul></article>
+  </div>
+  <p class="note">En los tres modelos los huéspedes del hotel tienen tarifa preferencial en el desayuno.</p>
+</div></section>
+
+<style>
+#inversion{background:var(--sage2)}
+.inv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
+.inv .total{font-family:Fraunces,serif;font-size:clamp(40px,6vw,64px);line-height:1;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+td,th{padding:11px 8px;border-bottom:1px solid var(--line);text-align:left}
+td.n{text-align:right;white-space:nowrap}
+tfoot td{font-weight:700}
+.cond{columns:2;column-gap:28px;padding-left:18px;margin-top:8px}
+.cond li{margin-bottom:8px;break-inside:avoid}
+@media(max-width:860px){.inv{grid-template-columns:minmax(0,1fr)}.cond{columns:1}}
+</style>
+<section class="band" id="inversion"><div class="wrap">
+  <h2>Toda la inversión la pone el proponente</h2>
+  <p class="lead">La adecuación, el mobiliario, los equipos, la dotación y el inventario inicial corren por cuenta de DVR Services. El hotel aporta el espacio.</p>
+</div></section>
+
+<style>
+#pasos{background:var(--esp);color:#f1e9de}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:24px 0 32px;counter-reset:s;padding:0;list-style:none}
+.steps li{border-top:2px solid var(--brass);padding-top:14px;counter-increment:s}
+.steps li::before{content:counter(s);font-family:Fraunces,serif;font-size:34px;color:var(--brass);display:block;line-height:1;margin-bottom:8px}
+.steps b{display:block;font-size:17px}.steps span{color:#cdb9a2;font-size:15px}
+.sign{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:flex-end;border-top:1px solid #4a3a2e;padding-top:24px}
+.sign p{margin:0}.sign .nm{font-family:Fraunces,serif;font-size:24px}
+footer{padding:22px max(5vw,16px);font-size:13.5px;color:var(--soft);text-align:center}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="pasos"><div class="wrap">
+  <h2>De la reunión a la apertura en un mes</h2>
+  <ol class="steps">
+    <li><b>Recorrido de 30 minutos</b><span>Definir juntos la opción y la ubicación exacta.</span></li>
+    <li><b>Acuerdo y firma</b><span>Escoger el modelo de negocio y firmar el contrato.</span></li>
+    <li><b>Adecuación</b><span>De 3 a 4 semanas de instalación.</span></li>
+    <li><b>Apertura</b><span>Evento de lanzamiento para huéspedes y comunidad.</span></li>
+  </ol>
+  <div class="sign">
+    <div><p class="nm">Danilo Vargas Rocha</p><p style="color:#cdb9a2">DVR Services S.A.S. · Guadalupe, Antioquia</p></div>
+    <p style="color:#cdb9a2;max-width:46ch">Gracias por su tiempo. Quedamos atentos para agendar el recorrido.</p>
+  </div>
+</div></section>
+<footer>Las imágenes y la maqueta son modelos renderizados de referencia. El resultado final puede mejorarse según los productos disponibles en el mercado. Las condiciones finales se definen de común acuerdo entre las partes.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+/* ---------- antes / despues ---------- */
+const ba = document.getElementById('ba');
+ba.querySelector('input').addEventListener('input', e => ba.style.setProperty('--cut', e.target.value + '%'));
+
+/* ---------- opciones ---------- */
+const OPTS = [
+  {n:'1 · Cálido Andino', id:1, luz:'tarde', aforo:'21 puestos', sw:['#5f3e2a','#c49c68','#9e623a','#6a7048','#e2d6c0'],
+   idea:'Un café de pueblo acogedor: madera oscura, ratán, cuero caramelo y plantas, con menú escrito a tiza.',
+   items:[['Barra','Madera oscura con lámparas de ratán'],['Descanso','Sofá verde musgo con dos sillones bajo el tablero, rincón de puffs de yute junto a la plaza y dos sillones frente a la iglesia'],['Mesas','4 mesas redondas para dos con sillas de ratán']]},
+  {n:'2 · Mirador de la Plaza', id:2, luz:'atardecer', rec:true, aforo:'26 puestos', sw:['#b88a5c','#eceae4','#c49a4a','#8a967a','#b06848'],
+   idea:'Un café luminoso que mira a la plaza: barras con butacos en las dos ventanas, mármol, latón y olivos.',
+   items:[['Barra','Listones de roble, zócalo de latón y cubierta de mármol'],['Descanso','Sofá bouclé con cojines, dos sillones y mesa baja de mármol sobre tapete de yute, con espejo redondo de latón'],['Mesas','Banca corrida tapizada, mesas de mármol y sillas redondas tapizadas']]},
+  {n:'3 · Día / Noche', id:3, luz:'noche', aforo:'22 puestos', sw:['#303c2c','#8a5e3a','#965034','#222222','#dc8c32'],
+   idea:'Café de día e íntimo bar de noche: muro verde oliva con botellas iluminadas y globos ámbar.',
+   items:[['Barra','Listones de madera y cubierta negra, butacos de cuero'],['Descanso','Dos lounges: sofá de terciopelo frente a la iglesia y sofá con puffs bajo las botellas'],['Mesas','4 mesas de madera con sillas negras y velas']]}
+];
+const VIEWS = [['ventanas','Hacia las ventanas'],['oriente','Hacia el lounge'],['barra','Hacia la barra']];
+const tabs = document.getElementById('tabs'), gal = document.getElementById('gal'), info = document.getElementById('optinfo');
+function showOpt(i){
+  const o = OPTS[i];
+  [...tabs.children].forEach((b,k)=>b.setAttribute('aria-selected', k===i));
+  gal.innerHTML = VIEWS.map(([v,t])=>`<figure><img loading="lazy" src="img/op${o.id}_${v}.jpg" alt="${o.n}: ${t} (render)"><figcaption>${t} · luz de ${o.luz}</figcaption></figure>`).join('');
+  gal.scrollTo({left:0});
+  info.innerHTML = `${o.rec?'<span class="badge">Recomendada</span>':''}<h3>${o.n}</h3><p>${o.idea}</p>
+    <div class="sw">${o.sw.map(c=>`<i style="background:${c}"></i>`).join('')}</div>
+    <dl class="kv">${o.items.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+    <div style="display:flex;gap:28px;margin-top:18px;flex-wrap:wrap"><div><div class="note">Aforo aprox.</div><div class="big">${o.aforo}</div></div></div>`;
+}
+tabs.innerHTML = OPTS.map((o,i)=>`<button role="tab" aria-selected="false" data-i="${i}">${o.n}</button>`).join('');
+tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) showOpt(+b.dataset.i); });
+showOpt(1);
+const step = d => gal.scrollBy({left: d*gal.clientWidth, behavior:'smooth'});
+document.getElementById('prev').onclick = () => step(-1);
+document.getElementById('next').onclick = () => step(1);
+gal.tabIndex = 0;
+gal.addEventListener('keydown', e => { if (e.key==='ArrowRight') step(1); if (e.key==='ArrowLeft') step(-1); });
+
+/* ---------- maqueta 3D ---------- */
+const stage = document.getElementById('stage');
+let curOpt = 2, night = false;
+const m3opt = document.getElementById('m3opt'), m3time = document.getElementById('m3time');
+m3opt.innerHTML = OPTS.map((o,i)=>`<button aria-selected="${o.id===2}" data-o="${o.id}">${o.n.split(' · ')[1]}</button>`).join('');
+m3time.innerHTML = `<button aria-selected="true" data-t="0">Día</button><button aria-selected="false" data-t="1">Noche</button>`;
+function boot(){
+  if (!window.THREE || !THREE.OrbitControls){ document.getElementById('load').textContent = 'No se pudo cargar la maqueta 3D en este navegador.'; return; }
+  document.getElementById('load').remove();
+  const R = new THREE.WebGLRenderer({antialias:true, alpha:true});
+  R.setPixelRatio(Math.min(devicePixelRatio,2)); R.shadowMap.enabled = true;
+  stage.appendChild(R.domElement);
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(40, 1.6, 0.1, 100);
+  cam.position.set(3.6+4.2, 6.8, -3.6+7.2); // vista desde el sur-oriente
+  const ctl = new THREE.OrbitControls(cam, R.domElement);
+  ctl.target.set(3.6, 0.6, -3.6); ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI*0.47; ctl.minDistance = 4; ctl.maxDistance = 22; ctl.update();
+  const hemi = new THREE.HemisphereLight(0xfff6ea, 0x8a7a68, 0.9); scene.add(hemi);
+  const sun = new THREE.DirectionalLight(0xfff1dc, 0.8); sun.position.set(-4, 10, 6); sun.castShadow = true;
+  sun.shadow.mapSize.set(1024,1024); Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6}); sun.target.position.set(3.6,0,-3.6); scene.add(sun, sun.target);
+  const mats = {}; const M = (c, o={}) => mats[c+JSON.stringify(o)] ||= new THREE.MeshStandardMaterial(Object.assign({color:c, roughness:.8}, o));
+  // coordenadas del plano: x este, y norte, z altura -> three (x, z, -y)
+  const add = (g, mesh, parent) => { mesh.castShadow = mesh.receiveShadow = true; (parent||g).add(mesh); return mesh; };
+  const box = (g,x0,y0,z0,x1,y1,z1,c,o) => { const m = add(g,new THREE.Mesh(new THREE.BoxGeometry(x1-x0,z1-z0,y1-y0),M(c,o))); m.position.set((x0+x1)/2,(z0+z1)/2,-(y0+y1)/2); return m; };
+  const cyl = (g,x,y,z0,z1,r,c,r2,o) => { const m = add(g,new THREE.Mesh(new THREE.CylinderGeometry(r2??r,r,z1-z0,24),M(c,o))); m.position.set(x,(z0+z1)/2,-y); return m; };
+  const ball = (g,x,y,z,r,c,o) => { const m = add(g,new THREE.Mesh(new THREE.SphereGeometry(r,20,14),M(c,o))); m.position.set(x,z,-y); return m; };
+  // espacio existente
+  const base = new THREE.Group(); scene.add(base);
+  const shape = new THREE.Shape([[0,7.16],[0,6.17],[1.15,6.17],[1.15,1.98],[4.1,1.98],[4.1,0],[7.17,0],[7.17,7.16]].map(([x,y])=>new THREE.Vector2(x,y)));
+  const fl = new THREE.Mesh(new THREE.ShapeGeometry(shape), M('#d6c4aa',{roughness:.5})); fl.rotation.x = -Math.PI/2; fl.receiveShadow = true; base.add(fl);
+  const W='#e9dcc6', H=2.5, T=.15;
+  box(base,-T,7.16,0,7.32,7.31,.9,W); box(base,-T,7.16,2.2,7.32,7.31,H,W);
+  [[-T,.15],[2.75,3.88],[6.32,7.32]].forEach(([a,b])=>box(base,a,7.16,.9,b,7.31,2.2,W));
+  [[.15,2.75],[3.88,6.32]].forEach(([a,b])=>box(base,a,7.22,.9,b,7.25,2.2,'#7fb6e0',{transparent:true,opacity:.45,roughness:.1}));
+  box(base,7.17,-T,0,7.32,7.16,H,W); box(base,3.95,-T,0,7.17,0,H,W); box(base,3.95,0,0,4.1,1.98,H,W);
+  box(base,1,1.98,0,1.15,6.02,H,W); box(base,-T,6.02,0,1.15,6.17,H,W); box(base,-T,6.17,0,0,7.16,H,W);
+  box(base,2.885,6.14,0,3.135,7.16,H,W); box(base,5.08,1.98,0,7.17,2.1,1.05,'#f2efe8');
+  box(base,1.15,1.2,0,3.95,1.98,.02,'#bdb2a3'); box(base,3.1,1.3,0,3.94,1.7,1.1,'#f6f6f4');
+  // muebles por opcion
+  const lamps = [];
+  const chair = (g,x,y,a,c,leg) => { const p = new THREE.Group(); p.position.set(x,0,-y); p.rotation.y = a*Math.PI/180; g.add(p);
+    box(p,-.22,-.22,.42,.22,.22,.48,c); box(p,-.23,-.21,.48,-.17,.21,.86,c); [[-.2,-.2],[.17,-.2],[.17,.17],[-.2,.17]].forEach(([a2,b])=>box(p,a2,b,0,a2+.03,b+.03,.42,leg)); };
+  const sofa = (g,x,y,a,h,c) => { const p = new THREE.Group(); p.position.set(x,0,-y); p.rotation.y = a*Math.PI/180; g.add(p);
+    box(p,-.42,-h,.08,.42,h,.45,c); box(p,-.42,-h,.45,-.22,h,.86,c); box(p,-.22,-h,.45,.42,-h+.15,.64,c); box(p,-.22,h-.15,.45,.42,h,.64,c); };
+  const table = (g,x,y,r,c,leg,h=.75) => { cyl(g,x,y,0,h-.03,.03,leg); cyl(g,x,y,0,.02,.2,leg); cyl(g,x,y,h-.03,h,r,c); };
+  const stool = (g,x,y,c,leg) => { cyl(g,x,y,0,.72,.025,leg); cyl(g,x,y,0,.02,.19,leg); cyl(g,x,y,.72,.77,.19,c); };
+  const lamp = (g,x,y,c,glow) => { cyl(g,x,y,2.14,2.5,.006,'#222'); cyl(g,x,y,1.92,2.14,.2,c,.04); const b = ball(g,x,y,1.9,.05,glow,{emissive:glow,emissiveIntensity:0}); lamps.push([x,y,b]); };
+  const plant = (g,x,y,h,c) => { cyl(g,x,y,0,.45,.2,'#b07650',.24); ball(g,x,y,h,.42,c); };
+  function bar(g,front,top){ box(g,5.08,2.1,0,7.17,2.16,1.05,front); box(g,5.08,1.85,1.05,7.17,2.42,1.1,top); box(g,4.1,0,0,6.5,.6,.94,front); box(g,6.52,0,0,7.15,.66,1.9,'#3a3a3a');
+    box(g,5.1,.1,.94,5.85,.55,1.36,'#b9bcc0',{metalness:.8,roughness:.3}); box(g,6.3,1.9,1.1,7.1,2.38,1.52,'#cfe3e6',{transparent:true,opacity:.5}); box(g,4.45,0,2,6.35,.04,2.42,'#2b2b2b'); }
+  function build(o){
+    const g = new THREE.Group(); lamps.length = 0;
+    if (o===1){ const dw='#5f3e2a', rt='#c49c68', cu='#9e623a';
+      bar(g,dw,dw); [5.5,6.1].forEach(x=>stool(g,x,2.72,rt,'#222')); [5.5,6.1,6.7].forEach(x=>lamp(g,x,2.15,rt,'#ffcf8a'));
+      [[2.2,5.2],[2.2,3.3],[3.9,5.4],[3.9,3.6]].forEach(([x,y])=>{table(g,x,y,.3,dw,'#222'); chair(g,x-.5,y,0,rt,dw); chair(g,x+.5,y,180,rt,dw); lamp(g,x,y,rt,'#ffcf8a');});
+      sofa(g,.62,6.67,270,.37,cu); sofa(g,2.32,6.67,270,.37,cu); box(g,1.2,6.42,0,1.75,6.95,.42,'#8a6a48');
+      sofa(g,6.7,4.95,180,1,'#6a7048'); table(g,5.85,4.95,.4,dw,'#222',.42); sofa(g,5.05,4.55,0,.37,cu); sofa(g,5.05,5.4,0,.37,cu); box(g,4.55,3.85,0,7,6,.01,'#bfa070');
+      table(g,5.6,6.45,.4,dw,'#222',.42); [[4.95,6.45],[6.25,6.45],[5.78,5.98]].forEach(([x,y])=>cyl(g,x,y,0,.42,.2,'#bfa070'));
+      box(g,7.1,3.7,1.25,7.17,5.1,2.15,'#2a2e2c'); plant(g,6.85,6.85,.9,'#4f7a45'); plant(g,1.45,2.35,.9,'#4f7a45'); }
+    if (o===2){ const oak='#b88a5c', mb='#eceae4', br='#c49a4a', cr='#e0d2bb', sg='#8a967a';
+      bar(g,oak,mb); [5.6,6.2].forEach(x=>stool(g,x,2.72,cr,br)); [5.6,6.2,6.8].forEach(x=>lamp(g,x,2.15,br,'#ffcf8a'));
+      box(g,3.95,6.83,1,6.25,7.16,1.05,oak); box(g,.2,6.83,1,2.7,7.16,1.05,oak);
+      [4.2,4.65,5.1,5.55,6].forEach((x,k)=>stool(g,x,6.55,k%2?sg:cr,br)); [.5,1.1,1.7,2.3].forEach((x,k)=>stool(g,x,6.55,k%2?sg:cr,br));
+      box(g,1.15,2.65,0,1.6,4.9,.45,sg); box(g,1.15,2.65,.45,1.28,4.9,.95,sg);
+      [2.9,3.75,4.6].forEach(y=>{cyl(g,1.95,y,0,.72,.03,br); box(g,1.7,y-.25,.72,2.2,y+.25,.75,mb); chair(g,2.58,y,180,cr,br); lamp(g,1.95,y,br,'#ffcf8a');});
+      [[3.8,5.4],[3.9,3.6]].forEach(([x,y])=>{table(g,x,y,.35,mb,br); chair(g,x-.55,y,0,cr,br); chair(g,x+.55,y,180,cr,br);});
+      sofa(g,6.7,4.7,180,1,cr); table(g,5.85,4.7,.4,mb,br,.42); sofa(g,5,4.25,0,.37,'#b0805a'); sofa(g,5,5.15,0,.37,'#b0805a'); lamp(g,5.85,4.7,br,'#ffcf8a');
+      box(g,4.45,3.65,0,6.95,5.75,.01,'#bfa070'); cyl(g,6.55,6.2,0,.5,.24,'#cbc4b6'); ball(g,6.55,6.2,1.7,.45,'#7d8a5e'); cyl(g,1.72,2.3,0,.5,.24,'#cbc4b6'); ball(g,1.72,2.3,1.7,.45,'#7d8a5e'); }
+    if (o===3){ const mw='#8a5e3a', bk='#222', vv='#965034';
+      bar(g,mw,bk); [5.4,5.9].forEach(x=>stool(g,x,2.72,'#8c5630',bk));
+      box(g,7.14,2.75,0,7.17,7.1,2.5,'#303c2c'); [1.3,1.65,2].forEach(z=>box(g,6.92,4.1,z,7.14,6.1,z+.03,'#c49a4a'));
+      box(g,.25,6.45,.08,2.45,7.1,.42,vv); box(g,.25,6.92,.42,2.45,7.1,.84,vv); box(g,1.25,5.85,0,2,6.33,.4,mw); sofa(g,2.48,5.9,180,.37,vv); cyl(g,2.2,5.2,0,.42,.2,'#8c5630');
+      [[2.4,4.5],[2.4,3],[4,5.3],[4,3.7]].forEach(([x,y])=>{table(g,x,y,.3,mw,bk); chair(g,x-.5,y,0,bk,bk); chair(g,x+.5,y,180,bk,bk);});
+      sofa(g,6.62,5.1,180,1,vv); table(g,5.8,5.1,.4,mw,bk,.42); cyl(g,5.1,4.7,0,.42,.2,'#8c5630'); cyl(g,5.1,5.5,0,.42,.2,'#8c5630');
+      [[5.6,2.15],[6.2,2.15],[6.8,2.15],[.9,6.3],[1.8,6.3],[2.4,4.5],[2.4,3],[4,5.3],[5.8,5.1]].forEach(([x,y])=>{cyl(g,x,y,2.1,2.5,.006,'#222'); const b=ball(g,x,y,1.98,.12,'#e8a050',{emissive:'#ff9a40',emissiveIntensity:0}); lamps.push([x,y,b]);});
+      plant(g,6.55,6.7,.9,'#4f7a45'); }
+    return g;
+  }
+  let furn = null, lights = [];
+  function render(){
+    if (furn) scene.remove(furn);
+    lights.forEach(l=>scene.remove(l)); lights = [];
+    furn = build(curOpt); scene.add(furn);
+    hemi.intensity = night ? .18 : .9; sun.intensity = night ? 0 : .8;
+    lamps.forEach(([x,y,b])=>{ b.material = b.material.clone(); b.material.emissiveIntensity = night ? 2.2 : 0;
+      if (night){ const L = new THREE.PointLight(0xffb066, .9, 3.2, 2); L.position.set(x,1.8,-y); scene.add(L); lights.push(L); } });
+  }
+  render();
+  function size(){ const w = stage.clientWidth, h = stage.clientHeight; R.setSize(w,h,false); cam.aspect = w/h; cam.updateProjectionMatrix(); }
+  const ro = new ResizeObserver(size); ro.observe(stage); size();
+  (function loop(){ ctl.update(); R.render(scene,cam); requestAnimationFrame(loop); })();
+  m3opt.addEventListener('click', e=>{ const b=e.target.closest('button'); if(!b) return; curOpt=+b.dataset.o; [...m3opt.children].forEach(x=>x.setAttribute('aria-selected', x===b)); render(); });
+  m3time.addEventListener('click', e=>{ const b=e.target.closest('button'); if(!b) return; night=b.dataset.t==='1'; [...m3time.children].forEach(x=>x.setAttribute('aria-selected', x===b)); render(); });
+}
+if (document.readyState === 'complete') boot(); else window.addEventListener('load', boot);
+}
+</script>
+</body>
+</html>
